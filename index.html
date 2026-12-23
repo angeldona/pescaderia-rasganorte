@@ -7,14 +7,24 @@
 <meta name="claude:search" content="Juego-guía en español para aprender las mecánicas de los jefes de raid de World of Warcraft Forever. Cada lección explica una mecánica y permite practicarla en una arena simplificada.">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text&display=swap">
+<link rel="stylesheet" href="css/juego.css">
 </head>
 <body>
-<main>
-<h1><small>WoW Forever · Escuela de Raid</small><br>Pescadería Rasganorte</h1>
-<nav id="tabs" aria-label="Raids"></nav>
-<section id="raids"><nav id="bosses" aria-label="Jefes"></nav><h2 id="nombre"></h2><div id="sel"></div><nav id="roles" aria-label="Rol"></nav><p><small id="aviso"></small></p><dl id="ficha"></dl><div id="juego"></div>
-<p><small>Fuente: guías de aficionados de wowbuildsforever.com (actualizadas el 16 de diciembre de 2026), resumidas. Los parches pueden cambiar cosas.</small></p></section>
-<div id="basico" hidden>
+<section class="pantalla" id="titulo-juego">
+  <p class="sobre">WoW Forever · Escuela de Raid</p>
+  <h1>Pescadería<br>Rasganorte</h1>
+  <nav class="principal"><button id="b-jugar">⚔️ Entrar en la raid</button><button id="b-academia">📜 Academia</button><button id="b-ayuda">❔ Cómo jugar</button><button id="b-completa">⛶ Pantalla completa</button></nav>
+</section>
+<section class="pantalla" id="raids" hidden><h2>Elige tu raid</h2><nav id="tabs"></nav><button class="volver">← Volver</button></section>
+<section class="pantalla" id="jefes" hidden>
+  <header><button class="volver">← Raids</button><h2 id="nombre"></h2></header>
+  <nav id="bosses" aria-label="Jefes"></nav>
+  <div class="diario"><div id="sel"></div><div class="libro"><nav id="roles" aria-label="Rol"></nav><p><small id="aviso"></small></p><dl id="ficha"></dl></div></div>
+</section>
+<section class="pantalla" id="ayuda" hidden><h2>Cómo jugar</h2><div class="libro"><dl>
+  <dt>W A S D</dt><dd>Moverte. En móvil, arrastra sobre el suelo.</dd><dt>Clic</dt><dd>Atacar. En el jefe: provocar o interrumpir cuando salga el aviso. En un aliado: curar o disipar.</dd>
+  <dt>Escape</dt><dd>Pausa: continuar, reiniciar o salir. En los menús, vuelve atrás.</dd><dt>← → y Enter</dt><dd>Cambiar de jefe y empezar.</dd></dl></div><button class="volver">← Volver</button></section>
+<section class="pantalla" id="academia" hidden><button class="volver">← Volver</button><h2>Academia</h2><div class="libro">
 <p>Elige una mecánica, léela y supérala. Toca la arena para mover a tu personaje 🧙. Tienes 3 vidas y cada lección son 3 aciertos.</p>
 <nav id="menu"></nav>
 <h2 id="titulo"></h2>
@@ -34,8 +44,10 @@
 <dt>Addons</dt><dd>En Forever los addons no pueden avisarte de las mecánicas del combate: hay que mirar la pantalla.</dd>
 </dl>
 <p><small>Datos consultados el 22 de diciembre de 2026 en classicwowforever.com y vi.ki (guías de aficionados). Las arenas, tiempos y botones son una simplificación para practicar, no una copia de cada combate.</small></p>
-</div>
-</main>
+</div></section>
+<section class="pantalla" id="combate" hidden><div id="juego"></div>
+  <div id="pausa" hidden role="dialog" aria-label="Pausa"><div class="libro"><h2>Pausa</h2><button id="p-seguir">▶ Continuar</button><button id="p-reiniciar">↻ Reiniciar pelea</button><button id="p-salir">🚪 Salir a la selección</button><button id="p-completa">⛶ Pantalla completa</button></div></div>
+</section>
 <script src="js/datos/jefes.js"></script>
 <script src="js/datos/mecanicas.js"></script>
 <script src="js/render/nuggets.js"></script>

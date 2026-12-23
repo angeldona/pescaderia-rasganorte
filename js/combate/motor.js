@@ -1,9 +1,8 @@
 const LORE=['Guarda cubitos en el congelador desde antes de que existiera Azeroth.','Teje telarañas de queso fundido. Arrax le presta las servilletas.','Se rebozó en cristales. Nadie se atreve a morderlo.','Planta tótems como quien deja palillos en la mesa.','Un pozo de salsa agria con muy mal carácter.','Pareja inseparable de la caja de 20. Si los separas, lloran.','Para el tiempo cuando la freidora va demasiado rápida.','Siempre pincha el último nugget antes que tú.','El nugget que nadie pidió. Ni resucitarlo fue buena idea.','Vigila la entrada y cobra peaje en kétchup.','Se dejó tres semanas fuera de la nevera.','Tres turnos de cocina atrapados en el tiempo.','Ve menos que tú con el vapor de la freidora.','Mitad nugget, mitad cocodrilo, todo apetito.','Te grita que no queda salsa.','Solo cocina de noche, a la luz de la luna.','Comparte freidora y vida con su hipogrifo.','Cuida su huerto de guarniciones con demasiado celo.','Cambia de horno a congelador cada 45 segundos.','Tres druidas, una sola ración.','Lleva soñando con ser hamburguesa desde hace siglos.','El rey de la caja familiar.','La Madre de todos los Nuggets. Muy hecha.'];
 let fin=null;const SP={};
 function sprite(k,col,ras='',prop='',seed=1){if(!SP[k]){const c=document.createElement('canvas');c.width=c.height=168;const q=c.getContext('2d');q.scale(3,3);nugget(q,28,32,15,col,ras,prop,seed);SP[k]=c}return SP[k]}
-addEventListener('keydown',e=>{if(e.key=='Enter'&&!G('juego').innerHTML&&!G('raids').hidden&&e.target.tagName!='BUTTON')juega()});
 function juega(){if(fin)fin();const x=R[raid][boss],id=idBoss(x),cod=C[id].split(' ')[rol],base=mez(par(x[rol+1]).map((v,i)=>[...v,cod[i]])),L=LOOK[id].match(/^([A-Z-]*)(.*)(\d)$/u);
-const j=G('juego');G('ficha').innerHTML='';j.innerHTML='<canvas width="1280" height="860" style="width:100%;touch-action:none;cursor:crosshair"></canvas>';
+mostrar('combate');G('pausa').hidden=true;const j=G('juego');j.innerHTML='<canvas width="1280" height="860" style="width:100%;touch-action:none;cursor:crosshair"></canvas>';
 const cv=j.querySelector('canvas'),g=cv.getContext('2d'),fondo=sala(id),amb=ENT[DE[id]];
 const B={x:0,y:-95,hit:0},P={x:0,y:rol?110:-20,h:100};
 const al=[[0,-35,'🛡️'],[-60,-150,'⚔️'],[65,-150,'⚔️'],[-170,60,'🏹'],[170,60,'🔥'],[-90,130,'✚'],[90,130,'✚']].map(([x,y,e],n)=>({x,y,hx:x,hy:y,e,h:100,n,cd:Math.random()*2}));
@@ -111,16 +110,17 @@ barra(205,365,230,13,P.h/100,'#e0a83c',`${Math.max(0,P.h)}/100`);
 placa(150,383,150,'#2a2019');['w','a','s','d'].forEach((c,n)=>{g.fillStyle=keys[c]?'#ffe45c':'#ddd';g.beginPath();g.roundRect(170+n*29,390,23,20,4);g.fill();letra(c.toUpperCase(),181+n*29,401,12,keys[c]?'#c40':'#fff')});letra('Moverte',225,420,10);
 placa(306,383,184,'#2a2019');letra(['🖱️ Clic: atacar','🖱️ Clic: curar / atacar','🖱️ Clic: atacar'][rol],398,400,12);letra(rol==0?'En el jefe: provocar':rol==1?'En ☠️: disipar':'En el jefe: interrumpir',398,419,10);
 g.fillStyle='#2a2019';g.fillRect(8,8,30,30);letra(pausa?'▶':'II',23,24,15);
-if(pausa||fin_){g.fillStyle='#05021acc';g.fillRect(0,0,640,430);letra(pausa?'PAUSA':fin_.gana?'🏆 ¡Jefe rebozado!':'💀 Te han expulsado del grupo',320,140,26,'#ffe45c');
+if(fin_){g.fillStyle='#05021acc';g.fillRect(0,0,640,430);letra(pausa?'PAUSA':fin_.gana?'🏆 ¡Jefe rebozado!':'💀 Te han expulsado del grupo',320,140,26,'#ffe45c');
 if(fin_){letra(fin_.gana?`Botín: [${BOT[id]||'Cofre misterioso'}]`:fin_.por,320,190,13,fin_.gana?'#d79cff':'#fff');[['Reintentar',170],['Volver',350]].forEach(([s,X])=>{placa(X,240,120,'#8f1d12');letra(s,X+60,264,15)})}}}
-const kd=e=>{const c=e.key.toLowerCase();if('wasd'.includes(c)&&c.length==1){keys[c]=1;meta=null;e.preventDefault()}},ku=e=>delete keys[e.key.toLowerCase()];
-addEventListener('keydown',kd);addEventListener('keyup',ku);fin=()=>{vivo=false;removeEventListener('keydown',kd);removeEventListener('keyup',ku)};
+const pon=v=>{if(fin_)v=false;pausa=v;G('pausa').hidden=!v;keys={};meta=null};G('p-seguir').onclick=()=>pon(false);G('p-reiniciar').onclick=juega;G('p-salir').onclick=pinta;const alSalir=()=>pon(true);addEventListener('blur',alSalir);
+const kd=e=>{if(e.key=='Escape'){e.preventDefault();pon(!pausa);return}const c=e.key.toLowerCase();if('wasd'.includes(c)&&c.length==1){keys[c]=1;meta=null;e.preventDefault()}},ku=e=>delete keys[e.key.toLowerCase()];
+addEventListener('keydown',kd);addEventListener('keyup',ku);fin=()=>{vivo=false;removeEventListener('blur',alSalir);removeEventListener('keydown',kd);removeEventListener('keyup',ku)};
 const pos=e=>{const r=cv.getBoundingClientRect();return{px:(e.clientX-r.left)/r.width*640,py:(e.clientY-r.top)/r.height*430}},mundo=q=>({x:q.px-320,y:(q.py-218)/.72});
 cv.onpointerdown=e=>{const q=pos(e),o=mundo(q);
 if(fin_){if(q.py>235&&q.py<292){if(q.px>170&&q.px<290)juega();if(q.px>350&&q.px<470)pinta()}return}
-if(pausa||q.px<42&&q.py<42){pausa=!pausa;return}
+if(pausa)return;if(q.px<42&&q.py<42){pon(true);return}
 const blanco={x:o.x,y:(q.py-218)/.72};
 if(e.pointerType!='mouse'&&d(o,B)>100&&!al.some(a=>d(o,a)<45)){meta=o;return}toca(blanco)};
 cv.onpointermove=e=>{if(meta&&e.buttons)meta=mundo(pos(e))};cv.onpointerup=()=>meta=null;
 function bucle(now){if(!vivo)return;if(!cv.offsetParent){fin();return}const dt=Math.min(.05,(now-ant)/1000);ant=now;if(!pausa){t+=dt;if(fin_)fin_.t+=dt;else paso(dt)}dibuja(pausa?0:dt);requestAnimationFrame(bucle)}
-sig();cv.scrollIntoView({block:'center'});requestAnimationFrame(bucle)}
+sig();requestAnimationFrame(bucle)}
