@@ -1,0 +1,3 @@
+// un código por mecánica (tanque sanador dps)
+const C=['Pm hh sso','mP Sh ck','Pm ho bo','kk hh ksk','k hh jj','P h s','a h ss','m h oo','j S kjo','mk S k','P S jj','mPP Sh lks','Pm j k','P S Ik','a jh oa','PP Sh os','Pm h jok','Pm hS kal','Pm h ojo','P h Iko','P h jos','P h cok','mo hh bslk'];
+const BOT="Chillhowl's Dominion,Gallowsbough,Strataspike,The Tangleclaw,Hexcalibur,,,,,Dreampiercer,Wyr'raendor,Rumination,Dreadmire Hatchet,Soulrip Staff,Eventide Blade,Stormwraith's Talon,Abysswalker Greathammer,Beastbreaker,Cloak of the Unerring,Sacred Glade Talwar,Despair's End,Worldspine Maul,Vis'kag the Bloodletter".split(',');

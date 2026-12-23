@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pescadería Rasganorte · Escuela de raid</title>
+<meta name="claude:search" content="Juego-guía en español para aprender las mecánicas de los jefes de raid de World of Warcraft Forever. Cada lección explica una mecánica y permite practicarla en una arena simplificada.">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text&display=swap">
+</head>
+<body>
+<main>
+<h1><small>WoW Forever · Escuela de Raid</small><br>Pescadería Rasganorte</h1>
+<nav id="tabs" aria-label="Raids"></nav>
+<section id="raids"><nav id="bosses" aria-label="Jefes"></nav><h2 id="nombre"></h2><div id="sel"></div><nav id="roles" aria-label="Rol"></nav><p><small id="aviso"></small></p><dl id="ficha"></dl><div id="juego"></div>
+<p><small>Fuente: guías de aficionados de wowbuildsforever.com (actualizadas el 16 de diciembre de 2026), resumidas. Los parches pueden cambiar cosas.</small></p></section>
+<div id="basico" hidden>
+<p>Elige una mecánica, léela y supérala. Toca la arena para mover a tu personaje 🧙. Tienes 3 vidas y cada lección son 3 aciertos.</p>
+<nav id="menu"></nav>
+<h2 id="titulo"></h2>
+<dl id="info"></dl>
+<div id="arena" aria-label="Arena de combate"></div>
+<div id="vida"></div>
+<div class="barra"><i id="tiempo"></i></div>
+<p id="msg" role="status"></p>
+<div id="acciones"></div>
+<h2>Otras cosas que conviene saber</h2>
+<dl>
+<dt>Roles</dt><dd>El tanque recibe los golpes del jefe, los sanadores mantienen vivo al grupo y el resto hace daño.</dd>
+<dt>Amenaza (aggro)</dt><dd>El jefe ataca a quien más amenaza tiene. Deja que el tanque empiece.</dd>
+<dt>Fases</dt><dd>Al bajar de cierta vida o pasar un tiempo, el jefe cambia de ataques. Onyxia es el ejemplo clásico: atenta al fuego y lista para recolocarte.</dd>
+<dt>Control mental</dt><dd>En Ravus y Darlissa, un jugador cuerpo a cuerpo puede quedar hechizado. El grupo coloca un cebo lejos (más de 40 m de Darlissa) y golpea al hechizado hasta liberarlo. Los dos jefes se mantienen separados.</dd>
+<dt>Resistencias y consumibles</dt><dd>Lleva resistencia al fuego para Onyxia, además de pociones, frascos y comida.</dd>
+<dt>Addons</dt><dd>En Forever los addons no pueden avisarte de las mecánicas del combate: hay que mirar la pantalla.</dd>
+</dl>
+<p><small>Datos consultados el 22 de diciembre de 2026 en classicwowforever.com y vi.ki (guías de aficionados). Las arenas, tiempos y botones son una simplificación para practicar, no una copia de cada combate.</small></p>
+</div>
+</main>
+<script src="js/datos/jefes.js"></script>
+<script src="js/datos/mecanicas.js"></script>
+<script src="js/render/nuggets.js"></script>
+<script src="js/render/arenas.js"></script>
+<script src="js/ui/menu.js"></script>
+<script src="js/combate/motor.js"></script>
+<script src="js/practica/basico.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
