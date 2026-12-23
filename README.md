@@ -35,7 +35,7 @@
 | 🖱️ Clic | Atacar |
 | 🖱️ Clic en el jefe | Provocar (tanque) o interrumpir (DPS) |
 | 🖱️ Clic en un aliado | Curar o disipar (sanador) |
-| Botón <kbd>II</kbd> | Pausa |
+| <kbd>Esc</kbd> o botón <kbd>II</kbd> | Pausa: continuar, reiniciar o salir |
 
 > 📱 En móvil, arrastra sobre el suelo para moverte.
 
@@ -56,7 +56,7 @@ Los demás jefes usan un motor común de mecánicas.
 ```text
 pescaderia-rasganorte/
 ├── index.html
-├── css/estilos.css
+├── css/          # estilos.css, juego.css (pantallas)
 └── js/
     ├── datos/       # jefes.js, mecanicas.js
     ├── render/      # nuggets.js, arenas.js
